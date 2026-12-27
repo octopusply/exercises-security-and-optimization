@@ -2,15 +2,30 @@
 
 set -e
 
-if [ "$#" -ne 2 ]; then
-  echo "Usage: ./builder.sh <github-repo> <docker-image>"
+usage() {
+  echo "Usage: $0 <github-repo> <docker-image>"
   exit 1
+}
+
+cleanup() {
+  rm -rf "$TEMP_DIR"
+}
+
+if [ "$#" -ne 2 ]; then
+  usage
 fi
 
-git clone "https://github.com/$1" repo
+GITHUB_REPO=$1
+DOCKER_IMAGE=$2
+TEMP_DIR=$(mktemp -d)
 
-cd repo
+trap cleanup EXIT
 
-docker build -t "$2" .
+git clone "https://github.com/$GITHUB_REPO" "$TEMP_DIR"
+cd "$TEMP_DIR"
 
-docker push "$2"
+docker build -t "$DOCKER_IMAGE" .
+
+printf '%s\n' "$DOCKER_PWD" | docker login -u "$DOCKER_USER" --password-stdin
+
+docker push "$DOCKER_IMAGE"
