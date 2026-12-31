@@ -4,11 +4,11 @@ WORKDIR /app
 
 COPY code/example-backend .
 
-RUN go build -o server
+RUN go build -o server && \
+    go clean -cache -modcache && \
+    useradd -m appuser
 
 ENV REQUEST_ORIGIN=http://localhost:5001
-
-RUN useradd -m appuser
 
 USER appuser
 
