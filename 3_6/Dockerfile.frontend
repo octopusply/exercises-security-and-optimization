@@ -1,0 +1,18 @@
+FROM node:16
+
+WORKDIR /app
+
+COPY code/example-frontend .
+
+ENV REACT_APP_BACKEND_URL=http://localhost:8080
+
+RUN npm ci && npm run build && \
+    npm install -g serve && \
+    rm -rf node_modules src public && \
+    npm cache clean --force
+
+USER node
+
+EXPOSE 5001
+
+CMD ["serve", "-s", "build", "-l", "5001"]
