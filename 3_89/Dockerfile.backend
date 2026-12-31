@@ -1,0 +1,12 @@
+FROM golang:1.16-alpine AS build-stage
+WORKDIR /app
+COPY code/example-backend .
+RUN CGO_ENABLED=0 go build -o server
+
+
+FROM scratch
+COPY --from=build-stage /app/server /server
+ENV REQUEST_ORIGIN=http://localhost:5001
+USER 1000
+EXPOSE 8080
+CMD ["/server"]
