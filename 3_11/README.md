@@ -40,9 +40,9 @@ flowchart TB
     end
 
     pc -->|"kubectl apply"| api
-    api -.->|"starts Pods"| h2
-    api -.->|"starts Pods"| h3
-    api -.->|"starts Pods"| h4
+    api -->|"starts Pods"| h2
+    api -->|"starts Pods"| h3
+    api -->|"starts Pods"| h4
 
     user -->|"HTTP request"| ingress
     ingress -->|"blog.example.com"| blogsvc
